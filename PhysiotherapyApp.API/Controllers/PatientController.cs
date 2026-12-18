@@ -7,11 +7,11 @@ namespace PhysiotherapyApp.API.Controllers
 {
     [ApiController]
     [Route("api/clients")]
-    public class ClientController : ControllerBase
+    public class PatientController : ControllerBase 
     {
         private readonly IClientService _service;
 
-        public ClientController(
+        public PatientController(
             IClientService service)
         {
             _service = service;
@@ -21,12 +21,12 @@ namespace PhysiotherapyApp.API.Controllers
         [HttpGet]
         public async Task<IActionResult> ObtenerTodos()
         {
-            var estudiantes = await _service.ObtenerTodosAsync();
+            var pacientes = await _service.ObtenerTodosAsync();
 
-            return Ok(estudiantes);
+            return Ok(pacientes);
         }
 
-        // GET: api/clients/1
+        // GET: api/pacientes/1
         [HttpGet("{id:int}")]
         public async Task<IActionResult> ObtenerPorId(int id)
         {
@@ -38,19 +38,19 @@ namespace PhysiotherapyApp.API.Controllers
             return Ok(client);
         }
 
-        // POST: api/clients
+        // POST: api/pacientes
         [HttpPost]
         public async Task<IActionResult> Crear(
             [FromBody] ClientCrearDto dto)
         {
             try
             {
-                var client = await _service.CrearAsync(dto);
+                var paciente = await _service.CrearAsync(dto);
 
                 return CreatedAtAction(
                     nameof(ObtenerPorId),
-                    new { id = client.Id },
-                    client);
+                    new { id = paciente.Id },
+                    paciente);
             }
             catch (InvalidOperationException ex)
             {
@@ -58,7 +58,7 @@ namespace PhysiotherapyApp.API.Controllers
             }
         }
 
-        // PUT: api/clients/1
+        // PUT: api/pacientes/1
         [HttpPut("{id:int}")]
         public async Task<IActionResult> Actualizar(
             int id,
@@ -80,7 +80,7 @@ namespace PhysiotherapyApp.API.Controllers
             }
         }
 
-        // DELETE: api/clients/1
+        // DELETE: api/pacientes/1
         [HttpDelete("{id:int}")]
         public async Task<IActionResult> Eliminar(int id)
         {

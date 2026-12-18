@@ -15,7 +15,7 @@ public class Patient : BaseEntity
     public string LastName { get; set; } = string.Empty;
 
     [Required]
-    public int DateOfBirth { get; set; }
+    public DateOnly DateOfBirth { get; set; }
 
     [EmailAddress]
     [MaxLength(100)]

@@ -8,9 +8,9 @@ using System.Text;
 
 namespace PhysiotherapyApp.Infrastructure.Repositories
 {
-    public class ClientRepository: GenericRepository<Patient>, IClientRepository
+    public class PatientRepository: GenericRepository<Patient>, IClientRepository
     {
-        public ClientRepository(PhysioDbContext context)
+        public PatientRepository(PhysioDbContext context)
             : base(context)
         {
         }

@@ -1,11 +1,11 @@
 ﻿@baseUrl = https://localhost:7237
 
 ### Consultar todos los clientes
-GET {{baseUrl}}/api/clients
+GET {{baseUrl}}/api/patients
 Accept: application/json
 
 ### Registrar un cliente
-POST {{baseUrl}}/api/clients
+POST {{baseUrl}}/api/patients
 Content-Type: application/json
 
 {
@@ -16,11 +16,11 @@ Content-Type: application/json
 }
 
 ### Consultar cliente por ID
-GET {{baseUrl}}/api/clients/1
+GET {{baseUrl}}/api/patients/1
 Accept: application/json
 
 ### Actualizar cliente
-PUT {{baseUrl}}/api/clients/1
+PUT {{baseUrl}}/api/patients/1
 Content-Type: application/json
 
 {
@@ -31,4 +31,4 @@ Content-Type: application/json
 }
 
 ### Eliminar cliente
-DELETE {{baseUrl}}/api/clients/1
+DELETE {{baseUrl}}/api/patients/1

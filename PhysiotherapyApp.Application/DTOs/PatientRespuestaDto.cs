@@ -14,7 +14,7 @@ namespace PhysiotherapyApp.Application.DTOs
 
     public string Email { get; set; } = string.Empty;
 
-    public int Edad { get; set; }
+    public DateOnly Edad { get; set; }
 
     }
 }

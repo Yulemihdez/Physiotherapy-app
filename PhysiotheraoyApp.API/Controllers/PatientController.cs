@@ -6,7 +6,7 @@ using PhysiotherapyApp.Application.Services;
 namespace PhysiotherapyApp.API.Controllers
 {
     [ApiController]
-    [Route("api/clients")]
+    [Route("api/patients")]
     public class PatientController : ControllerBase
     {
         private readonly IPatientService _service;
@@ -45,12 +45,12 @@ namespace PhysiotherapyApp.API.Controllers
         {
             try
             {
-                var client = await _service.CrearAsync(dto);
+                var patient = await _service.CrearAsync(dto);
 
-                return CreatedAtAction(
-                    nameof(ObtenerPorId),
-                    new { id = client.Id },
-                    client);
+                return Ok(patient);
+                //return CreatedAtAction("Create Patient",
+                //    new { id = client.Id },
+                //    client);
             }
             catch (InvalidOperationException ex)
             {

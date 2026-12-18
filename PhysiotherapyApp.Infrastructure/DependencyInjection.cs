@@ -27,7 +27,7 @@ namespace PhysiotherapyApp.Infrastructure
                 options.UseSqlServer(connectionString));
 
             //REPOSITORIOS
-            services.AddScoped<IClientRepository, ClientRepository>();
+            services.AddScoped<IClientRepository, PatientRepository>();
 
             services.AddScoped<IUnitOfWork, UnitOfWork>();
 
